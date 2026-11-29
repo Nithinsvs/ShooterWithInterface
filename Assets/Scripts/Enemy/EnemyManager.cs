@@ -62,6 +62,7 @@ namespace Nithin.Enemy
             {
                 scoreReceiver.AddScore(go.ScoreValue);
             }
+            AnalyticsManager.Instance?.TrackEnemyDestroyed(go.name, deathReason, go.ScoreValue);
             go.OnEnemyDied -= HandleDeath;
             enemyObjects.Enqueue(go.gameObject);
         }

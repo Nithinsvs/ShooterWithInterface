@@ -15,10 +15,12 @@ public class ShopManager : MonoBehaviour
         {
             _currentAmount -= shopItem.price;
             DeliverItem();
+            AnalyticsManager.Instance?.TrackShopPurchase(shopItem.itemName, shopItem.price, _currentAmount, true);
             return true;
         }
         else
         {
+            AnalyticsManager.Instance?.TrackShopPurchase(shopItem.itemName, shopItem.price, _currentAmount, false);
             return false;
         }
     }
