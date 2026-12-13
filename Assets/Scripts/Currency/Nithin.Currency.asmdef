@@ -1,0 +1,16 @@
+{
+    "name": "Nithin.Currency",
+    "rootNamespace": "",
+    "references": [
+        "GUID:f08c228f73d3f2b42998f3cb5f96fb63"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

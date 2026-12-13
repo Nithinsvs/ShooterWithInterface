@@ -1,5 +1,4 @@
 using Nithin.Core;
-using Nithin.Player;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,6 +8,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     public event Action<PlayerSaveData> LoadedData;
+
+    private PlayerSaveData playerSaveData;
 
     private void Awake()
     {
@@ -27,24 +28,43 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.OnPlayerScoreUpdated += StoreDataAndSaveGame;
+        GameEvents.OnPlayerCurrencyUpdated += StoreCurrencyAndSaveData;
     }
+
 
     private void OnDisable()
     {
         GameEvents.OnPlayerScoreUpdated -= StoreDataAndSaveGame;
+        GameEvents.OnPlayerCurrencyUpdated -= StoreCurrencyAndSaveData;
     }
 
     private void Start()
     {
-        PlayerSaveData playerSaveData = new();
         playerSaveData = SaveManager.LoadPlayerData();
+        if (playerSaveData == null)
+        {
+            Debug.Log("No data exists, creating one");
+            playerSaveData = new();
+
+            playerSaveData.score = 0;
+            playerSaveData.currencyAmount = 150;
+
+            SaveManager.SavePlayerData(playerSaveData);
+        }
         GameEvents.OnPlayerDataLoaded(playerSaveData);
+        Debug.Log("Player data loaded");
     }
 
     private void StoreDataAndSaveGame(int score)
     {
-        PlayerSaveData savedData = new();
-        savedData.score = score;
-        SaveManager.SavePlayerData(savedData);
+        playerSaveData = new();
+        playerSaveData.score = score;
+        SaveManager.SavePlayerData(playerSaveData);
+    }
+    private void StoreCurrencyAndSaveData(int obj)
+    {
+        playerSaveData = new();
+        playerSaveData.currencyAmount = obj;
+        SaveManager.SavePlayerData(playerSaveData);
     }
 }

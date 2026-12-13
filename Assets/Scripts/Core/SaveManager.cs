@@ -28,8 +28,5 @@ namespace Nithin.Core
             Debug.Log("Loaded player data");
             return loadedPlayerData;
         }
-
     }
-
-   
 }

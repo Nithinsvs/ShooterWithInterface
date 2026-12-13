@@ -10,11 +10,13 @@ namespace Nithin.Core
     {
         public int score;
         public int health;
+        public int currencyAmount;
 
         public PlayerSaveData()
         {
             score = 0;
             health = 0;
+            currencyAmount = 0;
         }
     }
 }
